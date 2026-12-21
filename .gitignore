@@ -1,0 +1,8 @@
+node_modules/
+coverage/
+*.tgz
+.env*
+*.geojson
+*.gpx
+*.log
+.DS_Store

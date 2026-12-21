@@ -1,0 +1,20 @@
+{
+  "name": "routa-geomapper-sdk",
+  "version": "0.1.0",
+  "description": "Offline route recording and fare summaries for community transport mapping",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "license": "MIT",
+  "files": ["src", "examples", "LICENSE", "README.md"],
+  "scripts": {
+    "test": "node --test",
+    "example": "node examples/trip.js"
+  }
+}
