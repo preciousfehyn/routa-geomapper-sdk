@@ -9,7 +9,7 @@ A journey from the market to the motor park can have a different price on the
 return trip. A seat on a bus and a whole vehicle are also different purchases.
 The SDK preserves those distinctions when summarizing observations.
 
-**Version 0.1.0** · MIT · Experimental · All examples use synthetic data.
+**Version 0.2.0** · MIT · Experimental · All examples use synthetic data.
 
 ## Try it locally
 
@@ -88,6 +88,24 @@ Pass `{ minReports: 5 }` as a second argument to change that minimum.
 Choose a time window, align local place names and remove duplicates before
 aggregation. Counts represent reports, which can come from the same person.
 These medians describe observations and do not set prices or guarantee anonymity.
+
+## Show transport words in local languages
+
+```js
+import { transportTerm, LANGUAGES } from "./src/index.js";
+
+transportTerm("car", "yo");        // 'Mọ́tò'
+transportTerm("motor park", "ha"); // 'Tashar mota'
+transportTerm("seat", "ig");       // 'Otu oche'
+Object.keys(LANGUAGES);            // ['en', 'yo', 'ha', 'ig']
+```
+
+`transportTerm(term, language)` gives a display label in English, Yoruba,
+Hausa or Igbo for the modes, fare bases and kinds of place listed in
+`TRANSPORT_TERMS`. A word it does not know comes back unchanged, so a local
+mode such as a danfo still shows. Keep storing and grouping the plain English
+keys (`car`, `seat`); translate only what people read. The words were not
+all reviewed by native speakers. Corrections are welcome.
 
 ## Privacy and scope
 

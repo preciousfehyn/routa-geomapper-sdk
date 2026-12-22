@@ -112,3 +112,21 @@ test("rejects ambiguous or invalid fares instead of mixing them into reports", (
     assert.throws(() => summarizeFares([{ ...fare, ...bad }]));
   }
 });
+
+test("transport words in four languages", async () => {
+  const { LANGUAGES, TRANSPORT_TERMS, transportTerm } = await import("../src/index.js");
+  assert.deepEqual(Object.keys(LANGUAGES), ["en", "yo", "ha", "ig"]);
+  assert.equal(transportTerm("car"), "Car");
+  assert.equal(transportTerm(" Motor  Park ", "ha"), "Tashar mota");
+  assert.equal(transportTerm("seat", "ig"), "Otu oche");
+  assert.equal(transportTerm("keke", "yo"), "Keke");
+  assert.equal(transportTerm("Danfo", "yo"), "Danfo");
+  assert.throws(() => transportTerm("car", "fr"), RangeError);
+  assert.throws(() => transportTerm("", "yo"), TypeError);
+  for (const term of TRANSPORT_TERMS) {
+    for (const language of Object.keys(LANGUAGES)) {
+      const word = transportTerm(term, language);
+      assert.ok(word.trim() && word === word.normalize("NFC"), `${term} in ${language}`);
+    }
+  }
+});

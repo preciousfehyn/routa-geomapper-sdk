@@ -159,3 +159,38 @@ export function summarizeFares(reports, { minReports = 3 } = {}) {
   }
   return result;
 }
+
+/** Languages the transport words below are written in. */
+export const LANGUAGES = Object.freeze({ en: "English", yo: "Yorùbá", ha: "Hausa", ig: "Igbo" });
+
+// Everyday transport words: English, Yoruba, Hausa, Igbo. Okada and keke are
+// the same word everywhere. Corrections from native speakers are welcome.
+const TERMS = {
+  okada: ["Okada", "Okada", "Okada", "Okada"],
+  keke: ["Keke", "Keke", "Keke", "Keke"],
+  car: ["Car", "Mọ́tò", "Mota", "Ụgbọ ala"],
+  bus: ["Bus", "Bọ́ọ̀sì", "Bas", "Bọs"],
+  vehicle: ["The whole vehicle", "Gbogbo ọkọ̀", "Duka abin hawan", "Ụgbọ ahụ dum"],
+  seat: ["One seat", "Ìjókòó kan", "Kujera ɗaya", "Otu oche"],
+  "motor park": ["Motor park", "Gáréèjì ọkọ̀", "Tashar mota", "Ọdụ ụgbọ ala"],
+  market: ["Market", "Ọjà", "Kasuwa", "Ahịa"],
+  junction: ["Junction", "Oríta", "Mahaɗa", "Nkwụsị ụzọ"],
+  "bus stop": ["Bus stop", "Ibùdókọ̀", "Wurin tsayawar bas", "Ebe bọs na-akwụsị"],
+  fare: ["Fare", "Owó ọkọ̀", "Kuɗin mota", "Ego njem"],
+  driver: ["Driver", "Awakọ̀", "Direba", "Onye ọkwọ ụgbọ"],
+  passenger: ["Passenger", "Èrò", "Fasinja", "Onye njem"]
+};
+
+/** Words that transportTerm knows, as summarizeFares spells modes and bases. */
+export const TRANSPORT_TERMS = Object.freeze(Object.keys(TERMS));
+
+/**
+ * A label for a mode, a fare basis or a kind of place, for showing to people.
+ * A word it does not know comes back as it was given, so local modes still show.
+ */
+export function transportTerm(term, language = "en") {
+  const at = Object.keys(LANGUAGES).indexOf(language);
+  if (at < 0) throw new RangeError("language must be en, yo, ha or ig");
+  const known = TERMS[label(term, "term")];
+  return known ? known[at].normalize("NFC") : term;
+}

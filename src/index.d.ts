@@ -24,3 +24,7 @@ export interface FareRoute {
 export interface FareReport extends FareRoute { fareNGN: number }
 export interface FareSummary extends FareRoute { count: number; medianNGN: number }
 export function summarizeFares(reports: Iterable<FareReport>, options?: { minReports?: number }): FareSummary[];
+export type Language = "en" | "yo" | "ha" | "ig";
+export const LANGUAGES: Readonly<Record<Language, string>>;
+export const TRANSPORT_TERMS: readonly string[];
+export function transportTerm(term: string, language?: Language): string;
